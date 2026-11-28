@@ -30,12 +30,12 @@ publish_day() (
   [[ $# -le 1 ]] || fail 'expected zero or one YYYY-MM-DD date argument'
   [[ $sample_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || fail "invalid date: $sample_date"
   [[ $(date -u -d "$sample_date" +%F 2>/dev/null) == "$sample_date" ]] || fail "invalid date: $sample_date"
-  if [[ $dataset == options ]]; then
+  if [[ $dataset == options || $dataset == order_book ]]; then
     local chicago_date chicago_time
     chicago_date=$(TZ=America/Chicago date +%F)
     chicago_time=$(TZ=America/Chicago date +%H%M)
     [[ $sample_date < $chicago_date || ( $sample_date == "$chicago_date" && $chicago_time > 1559 ) ]] || \
-      fail "options date $sample_date is still open; run after 16:00 America/Chicago"
+      fail "$dataset date $sample_date is still open; run after 16:00 America/Chicago"
   else
     [[ $sample_date < $(date -u +%F) ]] || fail "UTC date $sample_date is still open; run after 00:00 UTC"
   fi
