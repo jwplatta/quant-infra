@@ -7,6 +7,10 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Declare the intraday publisher job type so it starts with the current Tickrake DSL.
+
 ### Added
 - Include the options level-one table in daily lakehouse publication and ledger verification.
 
