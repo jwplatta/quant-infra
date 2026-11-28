@@ -12,6 +12,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Declare the intraday publisher job type so it starts with the current Tickrake DSL.
 
 ### Added
+- Add an opt-in weekday publication scheduler with shared locking and durable handoff records.
 - Include the options level-one table in daily lakehouse publication and ledger verification.
 
 - Added a MinIO bucket storage dashboard using scanner-reported bytes, object counts, and update freshness.

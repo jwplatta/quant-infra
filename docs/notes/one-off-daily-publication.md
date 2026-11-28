@@ -44,8 +44,7 @@ make publish-options-day DATE=2026-10-26
 
 The same flow can be run with
 `bash services/publish-lakehouse/run-one-off.sh <dataset> [YYYY-MM-DD]`, where `dataset`
-is `options`, `level_one`, or `order_book`. The runner invokes
-`services/publish-lakehouse/publish-day.sh` directly in the container. It uses
+is `options`, `level_one`, or `order_book`. The runner invokes the dataset-specific publication script in the container. It uses
 Tickrake to stage without local deletion, Tractatus to discover and publish
 with cache, then Tickrake to purge **only remote staging**. Before purge, the
 script checks that Tickrake's scanned and uploaded counts match, that the

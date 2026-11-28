@@ -1,0 +1,13 @@
+services:
+  publication_scheduler:
+    image: quant-infra-publish-day:latest
+    profiles: [publication]
+    restart: unless-stopped
+    entrypoint: ["/bin/bash", "/publish-lakehouse/scheduler-start.sh"]
+    volumes:
+      - ./services/publish-lakehouse:/publish-lakehouse:ro
+      - ./services/tickrake/config/prod:/config:ro
+      - ./envs:/envs:ro
+      - ~/.tickrake/data:/root/.tickrake/data:ro
+      - ~/.tractatus:/root/.tractatus
+      - ./tmp/logs:/workspace/tmp/logs

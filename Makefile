@@ -1,4 +1,5 @@
 COMPOSE_BASE = --env-file envs/secrets.env \
+               -f services/publish-lakehouse/compose.yml \
                -f services/postgres/compose.yml \
                -f services/tickrake/compose.yml \
                -f services/monitoring/compose.yml \
@@ -8,7 +9,7 @@ PROD = ENV=prod COMPOSE_PROFILES=prod docker compose --project-directory . $(COM
 
 .PHONY: hooks-install secrets-check
 .PHONY: prod-build prod-build-no-cache prod-up prod-down prod-restart prod-start prod-stop
-.PHONY: publish-script-image publish-options-day publish-level-one-day publish-order-book-day
+.PHONY: publish-script-image publish-options-day publish-level-one-day publish-order-book-day publish-recovery-clear
 
 hooks-install:
 	@command -v gitleaks >/dev/null || { echo "Install gitleaks first: brew install gitleaks"; exit 1; }
@@ -55,3 +56,8 @@ publish-level-one-day:
 
 publish-order-book-day:
 	bash services/publish-lakehouse/run-one-off.sh order_book $(DATE)
+
+# Clear only after reconciling the affected publication date.
+publish-recovery-clear:
+	@test -n "$(DATASET)" -a -n "$(DATE)" || { echo "Set DATASET and DATE"; exit 1; }
+	PUBLICATION_ACTION=clear bash services/publish-lakehouse/run-one-off.sh $(DATASET) $(DATE)

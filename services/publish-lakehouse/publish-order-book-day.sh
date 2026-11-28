@@ -4,8 +4,7 @@
 publish_day() (
   set -euo pipefail
   umask 077
-  local dataset=$1
-  shift
+  local dataset=order_book
   local sample_date=${1:-$(TZ=America/Chicago date +%F)}
   local log_dir=${PUBLISH_LOG_DIR:-/workspace/tmp/logs}
   local safe_date=$sample_date
@@ -13,6 +12,7 @@ publish_day() (
   mkdir -p "$log_dir"
   local log_file="$log_dir/${dataset}_${safe_date}_$(date -u +%Y%m%dT%H%M%SZ).log"
   local current_step=setup completed=false step_output=''
+  export PUBLICATION_DATASET="$dataset" PUBLICATION_DATE="$sample_date" PUBLICATION_DETAIL_LOG="$log_file"
 
   progress() { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*" | tee -a "$log_file"; }
   fail() { progress "ERROR: $*" >&2; return 1; }
@@ -30,15 +30,11 @@ publish_day() (
   [[ $# -le 1 ]] || fail 'expected zero or one YYYY-MM-DD date argument'
   [[ $sample_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || fail "invalid date: $sample_date"
   [[ $(date -u -d "$sample_date" +%F 2>/dev/null) == "$sample_date" ]] || fail "invalid date: $sample_date"
-  if [[ $dataset == options || $dataset == order_book ]]; then
-    local chicago_date chicago_time
-    chicago_date=$(TZ=America/Chicago date +%F)
-    chicago_time=$(TZ=America/Chicago date +%H%M)
-    [[ $sample_date < $chicago_date || ( $sample_date == "$chicago_date" && $chicago_time > 1559 ) ]] || \
-      fail "$dataset date $sample_date is still open; run after 16:00 America/Chicago"
-  else
-    [[ $sample_date < $(date -u +%F) ]] || fail "UTC date $sample_date is still open; run after 00:00 UTC"
-  fi
+  local chicago_date chicago_time
+  chicago_date=$(TZ=America/Chicago date +%F)
+  chicago_time=$(TZ=America/Chicago date +%H%M)
+  [[ $sample_date < $chicago_date || ( $sample_date == "$chicago_date" && $chicago_time > 1559 ) ]] || \
+    fail "$dataset date $sample_date is still open; run after 16:00 America/Chicago"
 
   local required
   for required in TICKRAKE_CONFIG ICEBERG_POSTGRES_URL MINIO_ENDPOINT \
@@ -62,7 +58,9 @@ publish_day() (
     [[ -z $step_output ]] || rm -f "$step_output"
     step_output=$(mktemp "$log_dir/.publish-step.XXXXXX")
     progress "$current_step"
+    python3 /publish-lakehouse/state.py event started "$current_step"
     "$@" 2>&1 | tee -a "$log_file" "$step_output"
+    python3 /publish-lakehouse/state.py event completed "$current_step"
   }
 
   local summary scanned uploaded count errors discovered_total=0 table
@@ -73,14 +71,10 @@ publish_day() (
   [[ $summary =~ scanned[[:space:]]([0-9]+).*uploaded[[:space:]]([0-9]+) ]] || fail 'Tickrake did not report upload counts'
   scanned=${BASH_REMATCH[1]}
   uploaded=${BASH_REMATCH[2]}
+  python3 /publish-lakehouse/state.py event observed staging "scanned=$scanned uploaded=$uploaded"
   (( scanned > 0 && scanned == uploaded )) || fail "staging incomplete: scanned=$scanned uploaded=$uploaded"
 
-  local tables=() table_filter=''
-  case $dataset in
-    options) tables=(options); table_filter="'options'" ;;
-    level_one) tables=(level_one_equities level_one_futures level_one_options); table_filter="'level_one_equities','level_one_futures','level_one_options'" ;;
-    order_book) tables=(order_book); table_filter="'order_book'" ;;
-  esac
+  local tables=(order_book) table_filter="'order_book'"
   for table in "${tables[@]}"; do
     run_step "Discovering staged $table files" \
       tractatus catalog discover --table "$table" --after "$sample_date" --before "$before_date"
@@ -97,6 +91,7 @@ publish_day() (
   (( discovered_total == scanned )) || fail "staging/discovery mismatch: uploaded=$scanned discovered=$discovered_total"
 
   current_step='checking Tractatus ledger before remote purge'
+  python3 /publish-lakehouse/state.py event started "$current_step"
   local counts total committed
   counts=$(sqlite3 -readonly -separator '|' "$LEDGER_DATABASE_URL" \
     "SELECT COUNT(*), COALESCE(SUM(CASE WHEN status='committed' AND error IS NULL
@@ -105,6 +100,8 @@ publish_day() (
       WHERE sample_date='$sample_date' AND table_name IN ($table_filter);")
   IFS='|' read -r total committed <<<"$counts"
   (( total == scanned && committed == scanned )) || fail "ledger incomplete: staged=$scanned ledger=$total committed_and_cached=$committed"
+  python3 /publish-lakehouse/state.py event observed ledger "total=$total committed_and_cached=$committed iceberg=unknown cache_object=unknown"
+  python3 /publish-lakehouse/state.py event completed "$current_step"
   progress "Ledger check passed: $committed committed and cached file(s); no errors"
 
   run_step 'Purging tickrake-staging for this data type and date only' \

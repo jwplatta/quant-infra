@@ -36,6 +36,8 @@ make prod-up
 
 Production starts data collection. Review the Compose configuration and setup guide before running `make prod-up`. For setup and publication commands, see [docs/SETUP.md](docs/SETUP.md).
 
+The opt-in weekday scheduler is documented in the [scheduled publication runbook](docs/notes/scheduled-publication.md).
+
 ## Data publication flow
 
 For manual, date-scoped options, level-one, or order-book publication, build the

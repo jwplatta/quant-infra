@@ -12,6 +12,10 @@ case $dataset in
 esac
 [[ $# -le 1 ]] || { echo 'expected at most one date' | tee -a "$repo_root/tmp/logs/container_invalid.log" >&2; exit 2; }
 
+action=${PUBLICATION_ACTION:-run}
+[[ $action == run || $action == clear ]] || { echo "invalid action" >&2; exit 2; }
+[[ $action != clear || $# == 1 ]] || { echo "recovery clearance requires a date" >&2; exit 2; }
+
 log_file="$repo_root/tmp/logs/container_${dataset}_$(date -u +%Y%m%dT%H%M%SZ).log"
 trap 'status=$?; if (( status != 0 )); then printf "container run failed for %s (exit %s); inspect %s\n" "$dataset" "$status" "$log_file" | tee -a "$log_file" >&2; fi' EXIT
 # These are shell-compatible env files. Source without printing their contents;
@@ -36,5 +40,6 @@ docker run --rm --network quant-infra-prod_default \
   --mount "type=bind,src=$HOME/.tickrake/data,dst=/root/.tickrake/data,readonly" \
   --mount "type=bind,src=$HOME/.tractatus,dst=/root/.tractatus" \
   --mount "type=bind,src=$repo_root/tmp/logs,dst=/workspace/tmp/logs" \
+  --entrypoint /usr/bin/python3 \
   quant-infra-publish-day:latest \
-  /publish-lakehouse/publish-day.sh "$dataset" "$@" 2>&1 | tee -a "$log_file"
+  /publish-lakehouse/state.py "$action" "$dataset" "${1:-$(TZ=America/Chicago date +%F)}" 2>&1 | tee -a "$log_file"
