@@ -8,14 +8,14 @@ Docker Compose runtime and integration wiring for the local quantitative researc
 - **Tractatus** reads completed Tickrake data from MinIO staging, normalizes it, and publishes Iceberg tables using the local PostgreSQL catalog. Its SQLite `catalog_ledger.db` records publication state.
 - **MinIO** provides `tickrake-intraday`, `tickrake-staging`, the `tractatus-iceberg` lakehouse bucket, and the `tractatus-lakehouse` cache bucket. The ledger, object presence, and Iceberg snapshot membership are distinct facts to check during recovery.
 - **PostgreSQL** backs Tickrake state, the local Iceberg catalog, and Grafana metadata in the configured production stack.
-- **Grafana, Prometheus, Loki, Alloy, and the Docker/MinIO metrics exporters** provide operational visibility. MLflow is currently excluded from the production Compose stack.
+- **Grafana, Prometheus, Loki, Alloy, and the Docker/MinIO metrics exporters** provide operational visibility. MLflow provides experiment tracking with PostgreSQL and a persistent artifact volume.
 - **Options Monitor** is a separate Streamlit consumer. Its Compose definition is not included in the production Makefile and is configured for MinIO data; verify the active consumer path before assuming historical lakehouse integration is live.
 
 Research applications and strategy code live outside this repository. See [docs/architecture.md](docs/architecture.md) for the system architecture and [docs/architecture-diagram.md](docs/architecture-diagram.md) for its diagram.
 
 ## Production commands
 
-The Makefile uses the `quant-infra-prod` Compose project. `make prod-up` starts the configured PostgreSQL, Tickrake, MinIO, and monitoring services, including Grafana. MLflow and the scheduled Tractatus publisher are not included in the current Compose file list. Treat production as live; see [AGENTS.md](AGENTS.md) for operational boundaries.
+The Makefile uses the `quant-infra-prod` Compose project. `make prod-up` starts the configured PostgreSQL, Tickrake, MinIO, and monitoring services, including Grafana. MLflow is included in the production Compose file list; the legacy scheduled Tractatus publisher is not. Treat production as live; see [AGENTS.md](AGENTS.md) for operational boundaries.
 
 ## Quick start
 

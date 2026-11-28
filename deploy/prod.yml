@@ -144,10 +144,9 @@ services:
     ports:
       - "5432:5432"
 
-  # TODO:
-  # mlflow:
-  #   ports:
-  #     - "5005:5000"
+  mlflow:
+    ports:
+      - "5005:5000"
 
   minio:
     ports:

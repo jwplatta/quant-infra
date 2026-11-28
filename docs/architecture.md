@@ -49,8 +49,8 @@ cache contents separately when investigating publication.
 
 The Makefile assembles the production service definitions and
 `deploy/prod.yml` under the `quant-infra-prod` project. `make prod-up` starts
-PostgreSQL, MinIO, Tickrake collection, Grafana, Prometheus, Loki, Alloy, and
-the MinIO storage metrics exporter. MLflow, Options Monitor, the scheduled
+PostgreSQL, MinIO, Tickrake collection, Grafana, MLflow, Prometheus, Loki, Alloy, and
+the MinIO storage metrics exporter. Options Monitor, the scheduled
 Tickrake staging job, and a scheduled Tractatus publisher are not part of the
 active production service set. See [setup](SETUP.md) for commands and ports.
 

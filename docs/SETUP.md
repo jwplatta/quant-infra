@@ -28,7 +28,7 @@ inside Compose it uses the hostname `postgres` and MinIO at `minio:9000`.
 The Makefile selects `services/postgres/compose.yml`,
 `services/tickrake/compose.yml`, `services/monitoring/compose.yml`,
 `services/minio/compose.yml`, and `deploy/prod.yml` with the `prod` profile.
-The stack includes Grafana. MLflow, Options Monitor, the Tickrake scheduled
+The stack includes Grafana. Options Monitor, the Tickrake scheduled
 staging job, and a scheduled Tractatus publisher are not active in this stack.
 
 ```sh

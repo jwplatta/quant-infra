@@ -12,6 +12,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Declare the intraday publisher job type so it starts with the current Tickrake DSL.
 
 ### Added
+- Restore MLflow in the production Compose stack with its existing artifact volume.
 - Add an opt-in weekday publication scheduler with shared locking and durable handoff records.
 - Include the options level-one table in daily lakehouse publication and ledger verification.
 
@@ -39,13 +40,15 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Upgrade MLflow to 3.18.0.
+
 - Removed the unused recursive MinIO prefix inventory and made bucket metrics registration independent of MinIO startup.
 
 - Updated Collection Stats with per-dataset raw writes, cache Parquet output, and raw-to-Parquet ratios using Tractatus publication telemetry.
 
 - Simplified the Makefile to production lifecycle, targeted service start/stop,
   utilities, and one-off publication commands; retired dev, research, and
-  data-ingestion Compose profiles. Production starts Grafana and excludes MLflow.
+  data-ingestion Compose profiles. Production starts Grafana.
 - The one-off Tractatus publication path uses the local PostgreSQL Iceberg
   catalog, the MinIO `tractatus-iceberg` bucket, and the
   `tractatus-lakehouse` cache. The publication ledger is SQLite.
