@@ -9,13 +9,13 @@ Docker Compose runtime and integration wiring for the local quantitative researc
 - **MinIO** provides `tickrake-intraday`, `tickrake-staging`, the `tractatus-iceberg` lakehouse bucket, and the `tractatus-lakehouse` cache bucket. The ledger, object presence, and Iceberg snapshot membership are distinct facts to check during recovery.
 - **PostgreSQL** backs Tickrake state, the local Iceberg catalog, and Grafana metadata in the configured production stack.
 - **Grafana, Prometheus, Loki, Alloy, and the Docker/MinIO metrics exporters** provide operational visibility. MLflow provides experiment tracking with PostgreSQL and a persistent artifact volume.
-- **Options Monitor** is a separate Streamlit consumer. Its Compose definition is not included in the production Makefile and is configured for MinIO data; verify the active consumer path before assuming historical lakehouse integration is live.
+- **Options Monitor** is a Streamlit consumer included in the production Compose stack, available on port 8503. It is configured for MinIO data; verify the active consumer path before assuming historical lakehouse integration is live.
 
 Research applications and strategy code live outside this repository. See [docs/architecture.md](docs/architecture.md) for the system architecture and [docs/architecture-diagram.md](docs/architecture-diagram.md) for its diagram.
 
 ## Production commands
 
-The Makefile uses the `quant-infra-prod` Compose project. `make prod-up` starts the configured PostgreSQL, Tickrake, MinIO, and monitoring services, including Grafana. MLflow is included in the production Compose file list; the legacy scheduled Tractatus publisher is not. Treat production as live; see [AGENTS.md](AGENTS.md) for operational boundaries.
+The Makefile uses the `quant-infra-prod` Compose project. `make prod-up` starts the configured PostgreSQL, Tickrake, MinIO, Options Monitor, MLflow, and monitoring services, including Grafana. The legacy scheduled Tractatus publisher is not included. Treat production as live; see [AGENTS.md](AGENTS.md) for operational boundaries.
 
 ## Quick start
 
@@ -36,7 +36,7 @@ make prod-up
 
 Production starts data collection. Review the Compose configuration and setup guide before running `make prod-up`. For setup and publication commands, see [docs/SETUP.md](docs/SETUP.md).
 
-The opt-in weekday scheduler is documented in the [scheduled publication runbook](docs/notes/scheduled-publication.md).
+The production weekday scheduler is documented in the [scheduled publication runbook](docs/notes/scheduled-publication.md).
 
 ## Data publication flow
 

@@ -6,9 +6,11 @@ tags: [publication, operations]
 
 # Scheduled publication
 
-Build the publisher image with `make publish-script-image`. The scheduler is an
-opt-in Compose profile; ordinary `make prod-up` does not start it. Start only
-this service after ensuring `tmp/logs` exists and production dependencies are up:
+The scheduler is part of the production profile: `make prod-build` builds its
+publisher image, `make prod-up` starts it, and `make prod-down` stops it. The
+image can also be built separately with `make publish-script-image`. To start
+only the scheduler after ensuring `tmp/logs` exists and production dependencies
+are up:
 
 ```sh
 mkdir -p tmp/logs

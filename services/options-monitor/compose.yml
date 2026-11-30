@@ -1,5 +1,6 @@
 services:
   options_monitor:
+    profiles: [prod]
     build:
       context: https://github.com/jwplatta/options-monitor.git#main
     env_file:

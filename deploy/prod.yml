@@ -1,10 +1,9 @@
 name: quant-infra-prod
 
 services:
-  # TODO:
-  # options_monitor:
-  #   ports:
-  #     - "8503:8501"
+  options_monitor:
+    ports:
+      - "8503:8501"
 
   stock_options:
     depends_on:

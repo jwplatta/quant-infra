@@ -2,6 +2,7 @@ COMPOSE_BASE = --env-file envs/secrets.env \
                -f services/publish-lakehouse/compose.yml \
                -f services/postgres/compose.yml \
                -f services/mlflow/compose.yml \
+               -f services/options-monitor/compose.yml \
                -f services/tickrake/compose.yml \
                -f services/monitoring/compose.yml \
                -f services/minio/compose.yml

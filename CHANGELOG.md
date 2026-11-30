@@ -12,6 +12,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Declare the intraday publisher job type so it starts with the current Tickrake DSL.
 
 ### Added
+- Include Options Monitor in the production Compose stack on port 8503.
 - Restore MLflow in the production Compose stack with its existing artifact volume.
 - Add an opt-in weekday publication scheduler with shared locking and durable handoff records.
 - Include the options level-one table in daily lakehouse publication and ledger verification.
@@ -40,6 +41,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Include the publication scheduler in production build, startup, and shutdown.
 - Upgrade MLflow to 3.18.0.
 
 - Removed the unused recursive MinIO prefix inventory and made bucket metrics registration independent of MinIO startup.

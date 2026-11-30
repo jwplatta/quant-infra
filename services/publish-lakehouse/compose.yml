@@ -1,7 +1,13 @@
 services:
   publication_scheduler:
     image: quant-infra-publish-day:latest
-    profiles: [publication]
+    build:
+      context: .
+      dockerfile: services/publish-lakehouse/Dockerfile
+      additional_contexts:
+        tickrake: https://github.com/jwplatta/tickrake.git#main
+        tractatus: https://github.com/jwplatta/tractatus.git#main
+    profiles: [prod, publication]
     restart: unless-stopped
     entrypoint: ["/bin/bash", "/publish-lakehouse/scheduler-start.sh"]
     volumes:
