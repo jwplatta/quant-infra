@@ -727,193 +727,12 @@
       "id": 16
     },
     {
-      "title": "Candles / Raw Written",
-      "description": "Streaming chart bytes only. Batch candle write sizes are excluded because they include previously written bars.",
-      "type": "stat",
-      "gridPos": {
-        "x": 0,
-        "y": 16,
-        "w": 6,
-        "h": 4
-      },
-      "datasource": {
-        "type": "loki"
-      },
-      "targets": [
-        {
-          "expr": "sum(sum_over_time({job_name_from_file=\"market_streams\"} | json | event=\"stream_bytes_written\" | dataset_type=\"chart_stream\" | unwrap delta_bytes | __error__=\"\" [$__range]))",
-          "refId": "A",
-          "queryType": "instant"
-        }
-      ],
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "textMode": "value",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "noValue": "No data",
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#B7F0F0"
-          }
-        },
-        "overrides": []
-      },
-      "id": 17
-    },
-    {
-      "title": "Candles / Raw Converted",
-      "description": "Raw input bytes read by successful Tractatus publication groups over the selected time range.",
-      "type": "stat",
-      "gridPos": {
-        "x": 6,
-        "y": 16,
-        "w": 6,
-        "h": 4
-      },
-      "datasource": {
-        "type": "loki"
-      },
-      "targets": [
-        {
-          "expr": "sum(sum_over_time({service=\"tractatus\"} | json | event=\"group_committed\" | table=~\"candles\" | unwrap input_bytes | __error__=\"\" [$__range]))",
-          "refId": "A",
-          "queryType": "instant"
-        }
-      ],
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "textMode": "value",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "noValue": "No data",
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#56D6D6"
-          }
-        },
-        "overrides": []
-      },
-      "id": 18
-    },
-    {
-      "title": "Candles / Parquet Written",
-      "description": "Cache Parquet bytes from successful Tractatus group publication events over the selected time range. Missing cache measurements are unavailable.",
-      "type": "stat",
-      "gridPos": {
-        "x": 12,
-        "y": 16,
-        "w": 6,
-        "h": 4
-      },
-      "datasource": {
-        "type": "loki"
-      },
-      "targets": [
-        {
-          "expr": "sum(sum_over_time({service=\"tractatus\"} | json | event=\"group_committed\" | table=~\"candles\" | unwrap cache_bytes | __error__=\"\" [$__range]))",
-          "refId": "A",
-          "queryType": "instant"
-        }
-      ],
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "textMode": "value",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "noValue": "No data",
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#56D6D6"
-          }
-        },
-        "overrides": []
-      },
-      "id": 19
-    },
-    {
-      "title": "Candles / Ratio",
-      "description": "Raw input bytes divided by cache Parquet bytes for the same publication groups with measured positive cache bytes. Groups without cache measurements are excluded.",
-      "type": "stat",
-      "gridPos": {
-        "x": 18,
-        "y": 16,
-        "w": 6,
-        "h": 4
-      },
-      "datasource": {
-        "type": "loki"
-      },
-      "targets": [
-        {
-          "expr": "sum(sum_over_time({service=\"tractatus\"} | json | event=\"group_committed\" | table=~\"candles\" | cache_bytes > 0 | __error__=\"\" | unwrap input_bytes | __error__=\"\" [$__range])) / sum(sum_over_time({service=\"tractatus\"} | json | event=\"group_committed\" | table=~\"candles\" | cache_bytes > 0 | __error__=\"\" | unwrap cache_bytes | __error__=\"\" [$__range]))",
-          "refId": "A",
-          "queryType": "instant"
-        }
-      ],
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "textMode": "value",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "noValue": "No data",
-          "decimals": 2,
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#168F8F"
-          }
-        },
-        "overrides": []
-      },
-      "id": 20
-    },
-    {
       "title": "Fundamentals / Raw Written",
       "description": "Sum of Tickrake byte_count events over the selected time range.",
       "type": "stat",
       "gridPos": {
         "x": 0,
-        "y": 20,
+        "y": 16,
         "w": 6,
         "h": 4
       },
@@ -958,7 +777,7 @@
       "type": "stat",
       "gridPos": {
         "x": 6,
-        "y": 20,
+        "y": 16,
         "w": 6,
         "h": 4
       },
@@ -1003,7 +822,7 @@
       "type": "stat",
       "gridPos": {
         "x": 12,
-        "y": 20,
+        "y": 16,
         "w": 6,
         "h": 4
       },
@@ -1048,7 +867,7 @@
       "type": "stat",
       "gridPos": {
         "x": 18,
-        "y": 20,
+        "y": 16,
         "w": 6,
         "h": 4
       },
@@ -1094,7 +913,7 @@
       "type": "stat",
       "gridPos": {
         "x": 0,
-        "y": 24,
+        "y": 20,
         "w": 6,
         "h": 4
       },
@@ -1139,7 +958,7 @@
       "type": "stat",
       "gridPos": {
         "x": 6,
-        "y": 24,
+        "y": 20,
         "w": 6,
         "h": 4
       },
@@ -1184,7 +1003,7 @@
       "type": "stat",
       "gridPos": {
         "x": 12,
-        "y": 24,
+        "y": 20,
         "w": 6,
         "h": 4
       },
@@ -1229,7 +1048,7 @@
       "type": "stat",
       "gridPos": {
         "x": 18,
-        "y": 24,
+        "y": 20,
         "w": 6,
         "h": 4
       },
