@@ -73,13 +73,13 @@ publish_day() (
   local tables=(level_one_equities level_one_futures level_one_options) table_filter="'level_one_equities','level_one_futures','level_one_options'"
   for table in "${tables[@]}"; do
     run_step "Discovering staged $table files" \
-      tractatus catalog discover --table "$table" --after "$sample_date" --before "$before_date"
+      env -u AWS_PROFILE -u AWS_DEFAULT_PROFILE tractatus catalog discover --table "$table" --after "$sample_date" --before "$before_date"
     count=$(sed -nE 's/^Discovered:[[:space:]]*([0-9]+).*$/\1/p' "$step_output" | tail -n 1)
     [[ -n $count ]] || fail "Tractatus did not report discovered files for $table"
     discovered_total=$((discovered_total + count))
 
     run_step "Publishing and caching $table" \
-      tractatus catalog publish --table "$table" --after "$sample_date" --before "$before_date" --cache
+      env -u AWS_PROFILE -u AWS_DEFAULT_PROFILE tractatus catalog publish --table "$table" --after "$sample_date" --before "$before_date" --cache
     errors=$(sed -nE 's/^Errors:[[:space:]]*([0-9]+).*$/\1/p' "$step_output" | tail -n 1)
     [[ -n $errors ]] || fail "Tractatus did not report an error count for $table"
     (( errors == 0 )) || fail "Tractatus reported $errors publication error(s) for $table"

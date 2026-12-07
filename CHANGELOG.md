@@ -9,6 +9,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Prevent inherited AWS profiles from breaking local MinIO publication discovery and caching.
 - Declare the intraday publisher job type so it starts with the current Tickrake DSL.
 
 ### Added
