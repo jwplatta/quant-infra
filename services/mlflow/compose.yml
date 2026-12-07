@@ -2,24 +2,27 @@ services:
   mlflow:
     build:
       context: ./services/mlflow
-    profiles: [prod]
+    profiles:
+    - prod
     command:
-      - mlflow
-      - server
-      - --host
-      - 0.0.0.0
-      - --port
-      - "5000"
-      - --backend-store-uri
-      - postgresql+psycopg2://mlflow:mlflow@postgres:5432/mlflow
-      - --default-artifact-root
-      - /mlflow/artifacts
+    - mlflow
+    - server
+    - --host
+    - 0.0.0.0
+    - --port
+    - '5000'
+    - --backend-store-uri
+    - postgresql+psycopg2://mlflow:mlflow@postgres:5432/mlflow
+    - --default-artifact-root
+    - mlflow-artifacts:/
+    - --artifacts-destination
+    - /mlflow/artifacts
+    - --serve-artifacts
     volumes:
-      - mlflow_artifacts:/mlflow/artifacts
+    - mlflow_artifacts:/mlflow/artifacts
     depends_on:
       postgres:
         condition: service_healthy
     restart: unless-stopped
-
 volumes:
-  mlflow_artifacts:
+  mlflow_artifacts: null
