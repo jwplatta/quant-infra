@@ -26,9 +26,10 @@ The latter derives `ICEBERG_POSTGRES_URL` from `CATALOG_DATABASE_URL` in
 `~/.tractatus` for the SQLite publication ledger, and `tmp/logs` for run logs.
 The container joins the existing `quant-infra-prod_default` network.
 
-Run one data type after its UTC sample date has closed. With no `DATE`, each
-command uses today's Chicago date; that will be accepted after midnight UTC
-(7 PM or 6 PM Chicago, depending on daylight saving time):
+Run options and order book for today's Chicago date after 16:00 America/Chicago
+(4 PM CDT or CST, depending on daylight saving time). Level One requires the
+UTC sample date to close. With no `DATE`, each command uses today's Chicago
+date:
 
 ```sh
 make publish-options-day
@@ -39,7 +40,7 @@ make publish-order-book-day
 For an explicit date:
 
 ```sh
-make publish-options-day DATE=2026-10-26
+make publish-options-day DATE=2026-10-28
 ```
 
 The same flow can be run with
