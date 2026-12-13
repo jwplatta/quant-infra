@@ -11,6 +11,7 @@ PROD = ENV=prod COMPOSE_PROFILES=prod docker compose --project-directory . $(COM
 
 .PHONY: hooks-install secrets-check
 .PHONY: prod-build prod-build-no-cache prod-up prod-down prod-restart prod-start prod-stop
+.PHONY: research-up research-down
 .PHONY: publish-script-image publish-options-day publish-level-one-day publish-order-book-day publish-recovery-clear
 
 hooks-install:
@@ -28,6 +29,13 @@ prod-build-no-cache:
 
 prod-up:
 	$(PROD) up -d
+
+research-up:
+	$(PROD) up -d --no-deps --no-recreate --wait postgres minio
+	$(PROD) up -d --no-deps --no-recreate mlflow
+
+research-down:
+	$(PROD) stop mlflow minio postgres
 
 prod-down:
 	$(PROD) down
