@@ -10,13 +10,13 @@ Tickrake.job "market_streams" do
     stale_timeout 60
 
     level_one "equity_level_one" do
-      universe "equity_symbols"
+      universe "equity_symbols_level_one"
       services [:level_one_equities]
       schedule { weekdays from: "08:30", to: "15:00" }
     end
 
     order_book "equity_order_book" do
-      universe "equity_symbols"
+      universe "equity_symbols_order_book"
       services [:NYSE_BOOK, :NASDAQ_BOOK]
       schedule { weekdays from: "08:30", to: "15:00" }
     end
@@ -41,7 +41,7 @@ Tickrake.job "market_streams" do
       contracts do
         underlying "SPX"
         option_root "SPXW"
-        atm_points 50
+        atm_points 40
         expirations front: 1
         re_resolve_interval 5
       end
@@ -66,7 +66,7 @@ Tickrake.job "market_streams" do
       services [:OPTIONS_BOOK]
       contracts do
         underlying "SPY"
-        atm_points 10
+        atm_points 9
         expirations front: 1
         re_resolve_interval 5
       end
@@ -91,7 +91,7 @@ Tickrake.job "market_streams" do
       services [:OPTIONS_BOOK]
       contracts do
         underlying "QQQ"
-        atm_points 10
+        atm_points 9
         expirations front: 1
         re_resolve_interval 5
       end
