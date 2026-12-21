@@ -33,6 +33,12 @@ universes:
   equity_symbols:
     file: universes/equity_symbols.yml
 
+  equity_symbols_order_book:
+    file: universes/equity_symbols_order_book.yml
+
+  equity_symbols_level_one:
+    file: universes/equity_symbols_level_one.yml
+
   fundamentals_symbols:
     file: universes/fundamentals_symbols.yml
 
