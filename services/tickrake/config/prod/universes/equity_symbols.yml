@@ -8,7 +8,6 @@
 - symbol: ADP
 - symbol: CDNS
 - symbol: CRM
-- symbol: DAY
 - symbol: EPAM
 - symbol: FICO
 - symbol: GEN
@@ -100,7 +99,6 @@
 - symbol: EFA
 - symbol: FXI
 - symbol: GLD
-- symbol: GME
 - symbol: HD
 - symbol: HYG
 - symbol: IEF
@@ -124,7 +122,6 @@
 - symbol: SNAP
 - symbol: SOFI
 - symbol: SOXL
-- symbol: TAN
 - symbol: TIP
 - symbol: UNH
 - symbol: WMT
