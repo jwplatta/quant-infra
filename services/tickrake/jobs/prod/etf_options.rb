@@ -13,6 +13,6 @@ Tickrake.job "etf_options" do
   end
 
   options do
-    dte(0..30)
+    dte(0..45)
   end
 end

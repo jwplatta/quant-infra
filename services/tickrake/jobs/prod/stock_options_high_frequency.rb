@@ -13,6 +13,6 @@ Tickrake.job "stock_options_high_frequency" do
   end
 
   options do
-    dte(0..30)
+    dte(0..45)
   end
 end
