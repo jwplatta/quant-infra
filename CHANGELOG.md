@@ -13,6 +13,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Declare the intraday publisher job type so it starts with the current Tickrake DSL.
 
 ### Added
+- Add `make prod-no-collection-up` to start production services without starting data collection jobs.
 - Add `make research-up` and `make research-down` for PostgreSQL, MinIO, and MLflow in the production project.
 - Include Options Monitor in the production Compose stack on port 8503.
 - Restore MLflow in the production Compose stack with its existing artifact volume.

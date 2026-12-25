@@ -11,7 +11,7 @@ PROD = ENV=prod COMPOSE_PROFILES=prod docker compose --project-directory . $(COM
 
 .PHONY: hooks-install secrets-check
 .PHONY: prod-build prod-build-no-cache prod-up prod-down prod-restart prod-start prod-stop
-.PHONY: research-up research-down
+.PHONY: research-up research-down prod-no-collection-up
 .PHONY: publish-script-image publish-options-day publish-level-one-day publish-order-book-day publish-recovery-clear
 
 hooks-install:
@@ -29,6 +29,12 @@ prod-build-no-cache:
 
 prod-up:
 	$(PROD) up -d
+
+prod-no-collection-up:
+	$(PROD) up -d --no-deps --no-recreate --wait postgres minio
+	$(PROD) up -d --no-deps --no-recreate minio_init mlflow options_monitor \
+		storage_metrics_exporter prometheus loki alloy grafana \
+		metadata_sync intraday_publisher publication_scheduler
 
 research-up:
 	$(PROD) up -d --no-deps --no-recreate --wait postgres minio
