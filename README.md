@@ -65,6 +65,7 @@ The separate intraday publication path uses MinIO as configured by Tickrake. Do 
 | --- | --- |
 | Build | `make prod-build` or `make prod-build-no-cache` |
 | Start all configured services | `make prod-up` |
+| Start services without data collection jobs | `make prod-no-collection-up` |
 | Start research services | `make research-up` |
 | Stop research services | `make research-down` |
 | Stop the project | `make prod-down` |
@@ -74,6 +75,8 @@ The separate intraday publication path uses MinIO as configured by Tickrake. Do 
 Use `docker compose` directly for status and logs. The publication targets remain `make publish-script-image` and `make publish-{options,level-one,order-book}-day DATE=YYYY-MM-DD`. Omit `DATE` to use today's Chicago date.
 
 Research commands target the production project's PostgreSQL, MinIO, and MLflow services. `research-up` leaves already-running containers in place and does not start collection or monitoring services. `research-down` stops those three shared services, so stop any other services that depend on them first. Data in their existing volumes and mounts is retained.
+
+`prod-no-collection-up` starts the production infrastructure, monitoring, Options Monitor, metadata sync, intraday publisher, and publication scheduler without starting Tickrake data collection jobs. It leaves existing containers in place and does not stop collectors that are already running. The publication jobs can still process existing data on their schedules.
 
 ## Secret scanning
 
